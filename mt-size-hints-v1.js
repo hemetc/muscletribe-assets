@@ -33,6 +33,12 @@ setTimeout(function () {
     var s = (el.textContent || '').trim();
     if (D[cat][s]) el.title = text(s);
   });
+  [].slice.call(document.querySelectorAll('.t-product__option-title_image')).forEach(function (el) {
+    el.style.setProperty('padding', '0', 'important');
+    el.style.setProperty('background', 'transparent', 'important');
+    el.style.setProperty('color', '#111', 'important');
+    el.style.setProperty('white-space', 'nowrap', 'important');
+  });
   var tile = first.cloneNode(false);
   tile.id = 'mt-size-link';
   tile.removeAttribute('for');
@@ -40,13 +46,11 @@ setTimeout(function () {
   tile.style.cssText += ';cursor:pointer;white-space:nowrap;border:1px solid rgba(0,0,0,.5);background:#fff;color:#111;font:600 13px Unbounded,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 12px;box-sizing:border-box;';
   tile.innerHTML = '<span style="font:600 13px Unbounded,Arial,sans-serif;letter-spacing:.01em">Размерная сетка</span>';
   first.parentNode.appendChild(tile);
-  var cols = cat === 'tshirt'
-    ? ['A: длина', 'B: грудь', 'C: рукав', 'D: плечо']
-    : ['A: длина', 'B: грудь', 'C: рукав'];
+  var cols = cat === 'tshirt' ? ['A: длина', 'B: грудь', 'C: рукав', 'D: плечо'] : ['A: длина', 'B: грудь', 'C: рукав'];
   var rows = Object.keys(D[cat]).map(function (s) {
     var v = D[cat][s], mark = EST[s] ? '*' : '';
-    return '<tr><td>' + s + '</td>' + v.map(function (x) {
-      return '<td>' + x + mark + '</td>';
+    return '<tr><td style="text-align:center">' + s + '</td>' + v.map(function (x) {
+      return '<td style="text-align:center">' + x + mark + '</td>';
     }).join('') + '</tr>';
   }).join('');
   var mod = document.createElement('div');
@@ -55,18 +59,12 @@ setTimeout(function () {
   mod.innerHTML = '<div style="background:#fff;color:#111;padding:24px;max-width:560px;width:90%;max-height:80vh;overflow:auto;position:relative;font:14px/1.5 Arial">' +
     '<button id="mt-size-close" style="position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;cursor:pointer">&times;</button>' +
     '<h3 style="margin:0 0 12px">Размерная сетка</h3>' +
-    '<table style="border-collapse:collapse;width:100%"><tr><th>Размер</th>' +
-    cols.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>' + rows + '</table>' +
+    '<table style="border-collapse:collapse;width:100%"><tr><th style="text-align:center">Размер</th>' +
+    cols.map(function (x) { return '<th style="text-align:center">' + x + '</th>'; }).join('') + '</tr>' + rows + '</table>' +
     '<p style="margin:12px 0 0">* ориентир, уточняем по образцу. A — длина, B — грудь, C — рукав' +
     (cat === 'tshirt' ? ', D — плечо' : '') + '. Сомневаетесь — напишите, подберём.</p></div>';
   document.body.appendChild(mod);
-  tile.addEventListener('click', function (e) {
-    e.preventDefault(); e.stopPropagation(); mod.style.display = 'flex';
-  });
-  mod.addEventListener('click', function (e) {
-    if (e.target === mod || e.target.id === 'mt-size-close') mod.style.display = 'none';
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') mod.style.display = 'none';
-  });
+  tile.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); mod.style.display = 'flex'; });
+  mod.addEventListener('click', function (e) { if (e.target === mod || e.target.id === 'mt-size-close') mod.style.display = 'none'; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mod.style.display = 'none'; });
 }, 1200);
