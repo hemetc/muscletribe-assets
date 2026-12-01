@@ -33,20 +33,25 @@ setTimeout(function () {
     var s = (el.textContent || '').trim();
     if (D[cat][s]) el.title = text(s);
   });
-  var css = document.createElement('style');
-  css.textContent = '.t-product__option-title_image:hover{text-decoration:none!important;font-weight:600!important}';
-  document.head.appendChild(css);
   [].slice.call(document.querySelectorAll('.t-product__option-title_image')).forEach(function (el) {
     el.style.setProperty('padding', '0', 'important');
     el.style.setProperty('background', 'transparent', 'important');
     el.style.setProperty('color', '#111', 'important');
+    el.style.setProperty('text-decoration', 'none', 'important');
+    el.style.setProperty('font-weight', '400', 'important');
     el.style.setProperty('white-space', 'nowrap', 'important');
+  });
+  [].slice.call(document.querySelectorAll('.t-product__option-item')).forEach(function (el) {
+    if (el.id === 'mt-size-link') return;
+    el.style.setProperty('border', '0', 'important');
+    el.style.setProperty('background', 'transparent', 'important');
+    el.style.setProperty('padding', '0', 'important');
   });
   var tile = first.cloneNode(false);
   tile.id = 'mt-size-link';
   tile.removeAttribute('for');
   tile.className = String(first.className).replace(/_active/g, '');
-  tile.style.cssText += ';cursor:pointer;white-space:nowrap;border:1px solid rgba(0,0,0,.5);background:#fff;color:#111;font:600 13px Unbounded,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 12px;box-sizing:border-box;';
+  tile.style.cssText += ';cursor:pointer;white-space:nowrap;border:1px solid rgba(0,0,0,.3);background:#fff;color:#111;font:600 13px Unbounded,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 12px;box-sizing:border-box;';
   tile.innerHTML = '<span style="font:600 13px Unbounded,Arial,sans-serif;letter-spacing:.01em">Размерная сетка</span>';
   first.parentNode.appendChild(tile);
   var cols = cat === 'tshirt' ? ['A: длина', 'B: грудь', 'C: рукав', 'D: плечо'] : ['A: длина', 'B: грудь', 'C: рукав'];
