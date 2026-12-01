@@ -33,6 +33,9 @@ setTimeout(function () {
     var s = (el.textContent || '').trim();
     if (D[cat][s]) el.title = text(s);
   });
+  var css = document.createElement('style');
+  css.textContent = '.t-product__option-title_image:hover{text-decoration:none!important;font-weight:600!important}';
+  document.head.appendChild(css);
   [].slice.call(document.querySelectorAll('.t-product__option-title_image')).forEach(function (el) {
     el.style.setProperty('padding', '0', 'important');
     el.style.setProperty('background', 'transparent', 'important');
