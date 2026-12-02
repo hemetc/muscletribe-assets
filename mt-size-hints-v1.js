@@ -40,7 +40,11 @@ setTimeout(function () {
     'padding:0!important;border-radius:0!important;transform:none!important;text-decoration:none!important;font-weight:400!important}' +
     '.js-product .t-product__option-variants_buttons .t-product__option-item_image:hover .t-product__option-title:after,' +
     '.js-product .t-product__option-variants_buttons .t-product__option-item_color:hover .t-product__option-title:after{display:none!important}' +
-    '.t-product__option-checkmark_image,.t-product__option-checkmark_image::before,.t-product__option-checkmark_image::after{' +
+    // Специфичность выше, чем у Tilda (.item_image .checkmark и .item_active .checkmark), иначе не перебивает
+    '.js-product .t-product__option-variants_buttons .t-product__option-item_image .t-product__option-checkmark,' +
+    '.js-product .t-product__option-variants_buttons .t-product__option-item_color .t-product__option-checkmark,' +
+    '.js-product .t-product__option-variants_buttons .t-product__option-item_image .t-product__option-checkmark::before,' +
+    '.js-product .t-product__option-variants_buttons .t-product__option-item_image .t-product__option-checkmark::after{' +
     'border:0!important;outline:0!important;box-shadow:none!important}';
   document.head.appendChild(css);
   [].slice.call(document.querySelectorAll('.t-product__option-title_image')).forEach(function (el) {
