@@ -17,7 +17,7 @@ setTimeout(function () {
   };
   var MAP = { '982801956003': 'tshirt', '116215902803': 'hoodie' };
   var EST = { XXS: 1, XS: 1, XXXL: 1, XXXXL: 1 };
-  var m = location.pathname.match(/tproduct\/(\d+)/);
+  var m = location.pathname.match(/tproduct\\/(\\d+)/);
   var cat = m && MAP[m[1]];
   if (!cat) return;
   var old = document.getElementById('mt-size-block');
@@ -39,7 +39,9 @@ setTimeout(function () {
     'display:inline!important;position:static!important;background:transparent!important;color:#111!important;' +
     'padding:0!important;border-radius:0!important;transform:none!important;text-decoration:none!important;font-weight:400!important}' +
     '.js-product .t-product__option-variants_buttons .t-product__option-item_image:hover .t-product__option-title:after,' +
-    '.js-product .t-product__option-variants_buttons .t-product__option-item_color:hover .t-product__option-title:after{display:none!important}';
+    '.js-product .t-product__option-variants_buttons .t-product__option-item_color:hover .t-product__option-title:after{display:none!important}' +
+    '.t-product__option-checkmark_image,.t-product__option-checkmark_image::before,.t-product__option-checkmark_image::after{' +
+    'border:0!important;outline:0!important;box-shadow:none!important}';
   document.head.appendChild(css);
   [].slice.call(document.querySelectorAll('.t-product__option-title_image')).forEach(function (el) {
     el.style.setProperty('padding', '0', 'important');
@@ -63,6 +65,16 @@ setTimeout(function () {
   tile.style.setProperty('border', '1px solid rgba(0,0,0,.25)', 'important');
   tile.innerHTML = '<span style="font:600 13px Unbounded,Arial,sans-serif;letter-spacing:.01em">Размерная сетка</span>';
   first.parentNode.appendChild(tile);
+  var parent = first.parentNode;
+  var topRow = first.offsetTop;
+  var lastTop = null;
+  [].slice.call(parent.children).forEach(function (el) {
+    if (el.id !== 'mt-size-link' && el.offsetTop === topRow) lastTop = el;
+  });
+  if (lastTop) {
+    var gap = parent.getBoundingClientRect().right - lastTop.getBoundingClientRect().right;
+    if (gap > 0.5) tile.style.setProperty('margin-right', Math.round(gap) + 'px', 'important');
+  }
   var cols = cat === 'tshirt' ? ['A: длина', 'B: грудь', 'C: рукав', 'D: плечо'] : ['A: длина', 'B: грудь', 'C: рукав'];
   var rows = Object.keys(D[cat]).map(function (s) {
     var v = D[cat][s], mark = EST[s] ? '*' : '';
