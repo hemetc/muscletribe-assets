@@ -17,7 +17,7 @@ setTimeout(function () {
   };
   var MAP = { '982801956003': 'tshirt', '116215902803': 'hoodie' };
   var EST = { XXS: 1, XS: 1, XXXL: 1, XXXXL: 1 };
-  var m = location.pathname.match(/tproduct\\/(\\d+)/);
+  var m = location.pathname.match(/tproduct\/(\d+)/);
   var cat = m && MAP[m[1]];
   if (!cat) return;
   var old = document.getElementById('mt-size-block');
