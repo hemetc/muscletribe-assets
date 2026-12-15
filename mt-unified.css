@@ -1,0 +1,445 @@
+/* ==========================================================================
+   MUSCLE TRIBE — ЕДИНЫЙ CSS (15.12.2026)
+   Объединяет нужные правила 66 инъекций. Дубли/конфликты устранены.
+   Канон tproduct: светлый фон #fff + тёмный текст #191919 (как Настройки сайта).
+   Источники: docs/backups/style-injections-2026-12-15.json,
+              docs/backups/headcode-backup-2026-12-15.txt,
+              docs/styles-unification-audit-2026-12-15.md
+   НЕ трогать без бэкапа. Публикация — только по отдельной команде.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ДИЗАЙН-ТОКЕНЫ (было в HEAD :root — дубль убран)
+   -------------------------------------------------------------------------- */
+:root{
+  --mt-notice-h:44px;
+  --mt-accent:#e2602f;
+  --mt-ink:#191919; --mt-panel:#282828; --mt-paper:#f2f2f2;
+  --mt-text:#282828; --mt-muted:#757575; --mt-muted-2:#b6b6b6; --mt-line:#e6e6e6;
+  --mt-font-ui:Manrope,Arial,sans-serif;
+  --mt-fs-xs:12px; --mt-fs-sm:14px; --mt-fs-md:16px; --mt-fs-xl:24px;
+  --mt-radius-sm:4px; --mt-radius-pill:30px; --mt-grid:1200px;
+}
+@media(max-width:640px){:root{--mt-notice-h:64px}}
+html.mt-notice-off{--mt-notice-h:0px!important}
+
+/* --------------------------------------------------------------------------
+   2. УВЕДОМЛЕНИЕ О РАБОТАХ + ПОРЯДОК РАЗДЕЛОВ КАТАЛОГА
+   (минимальный общий слой; JS уведомления остаётся в HEAD)
+   -------------------------------------------------------------------------- */
+body{padding-top:var(--mt-notice-h)!important}
+.t-menu-base_positionfixed{top:var(--mt-notice-h)!important}
+#mt-work-notice{position:fixed;top:0;left:0;right:0;height:var(--mt-notice-h);z-index:1000;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:6px 44px 6px 16px;background:#191919;color:#f5f5f5;font-family:var(--mt-font-ui);font-size:13px;line-height:1.35;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#mt-work-notice b{color:var(--mt-accent);font-weight:600}
+#mt-work-notice button{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:#f5f5f5;font-size:18px;line-height:1;cursor:pointer}
+#mt-work-notice button:hover{background:rgba(255,255,255,.12)}
+@media(max-width:640px){#mt-work-notice{font-size:11px;padding:6px 34px 6px 10px}}
+/* Футболки первым после переключателя пола */
+.t-store__filter-tree-wrapper>.t-store__filter-tree-node:nth-child(7){order:1}
+.t-store__filter-tree-wrapper>.t-store__filter-tree-node:nth-child(8){order:2}
+.t-store__filter-tree-wrapper>.t-store__filter-tree-node:nth-child(9){order:3}
+.t-store__filter-tree-wrapper>.t-store__filter-tree-node:nth-child(10){order:4}
+.t-store__filter-tree-wrapper>.t-store__filter-tree-node:nth-child(4){order:5}
+.t-store__filter-tree-wrapper>.t-store__filter-tree-node:nth-child(5){order:6}
+.t-store__filter-tree-wrapper>.t-store__filter-tree-node:nth-child(6){order:7}
+
+/* --------------------------------------------------------------------------
+   3. КОНТРАST TPRODUCT — КАНОН: СВЕТЛЫЙ ФОН, ТЁМНЫЙ ТЕКСТ  [НОВОЕ]
+   Tilda Store сам пишет .t-body{background-color:#191919} для /catalog/tproduct/*.
+   Specificity (0,1,2)+(0,2,1) и !important поверх Store-тёмного (0,1,0).
+   -------------------------------------------------------------------------- */
+html body.t-body,
+body.t-body,
+.t-store__prod-popup,
+.t-store__prod-snippet__container{
+  background-color:#fff!important;
+  color:var(--mt-ink)!important;
+}
+/* Перекрываем ID-селекторы Store-типографики: они переписаны ниже на тёмный цвет */
+html body.t-body .t-store__prod-popup__name,
+.t-store__prod-popup__name,
+.t-store__prod-popup__descr,
+.t-store__prod-popup__text,
+.t-store__card__title,
+.js-store-prod-name,
+.js-store-prod-descr,
+.t-product__option-title{
+  color:var(--mt-ink)!important;
+}
+html body.t-body .t-store__prod-popup__price,
+.t-store__prod-popup__price-value,
+.t-store__prod-popup__price .t-store__card__price-currency,
+.t-store__card__price{color:var(--mt-accent)!important}
+html body.t-body .t-store__prod-popup__price_old,
+.t-store__card__price_old{color:#777!important}
+/* убрано: mt-title-color-chip — белый текст на mt-dark-surface больше не нужен */
+.mt-dark-surface .t-store__prod-popup__name,
+.mt-dark-surface .t-store__prod-popup__descr{color:var(--mt-ink)!important}
+.mt-title-color{border-color:var(--mt-ink)!important}
+
+/* --------------------------------------------------------------------------
+   4. ТИПОГРАФИКА TPRODUCT  (10 инъекций js-store-*-typo-styles → 1 блок)
+   Размеры/начертания сохранены, ЦВЕТЫ приведены к светлому канону.
+   -------------------------------------------------------------------------- */
+#rec1780716421 .t-store__prod-popup__name{font-family:var(--mt-font-ui)!important;font-size:28px!important;font-weight:800!important;color:var(--mt-ink)!important}
+#rec1780716421 .t-store__relevants__title,
+#rec1780716421 .t-store__card__title{font-family:var(--mt-font-ui)!important;font-size:16px!important;font-weight:600!important;color:var(--mt-ink)!important}
+#rec1780716421 .t-store__prod-popup__text,
+#rec1780716421 .t-store__card__descr{font-family:var(--mt-font-ui)!important;font-size:14px!important;font-weight:400!important;color:var(--mt-ink)!important}
+#rec1780716421 .t-store__prod-popup__price,
+#rec1780716421 .t-store__card__price{font-family:var(--mt-font-ui)!important;font-size:16px!important;font-weight:700!important;color:var(--mt-accent)!important}
+#rec1780716421 .t-store__prod-popup__price_old,
+#rec1780716421 .t-store__card__price_old{font-family:var(--mt-font-ui)!important;font-size:14px!important;font-weight:400!important;color:#777!important}
+#rec1780716421 .t-product__option-title:not(.t-product__option-title_select):not(.t-product__option-title_radio):not(.t-product__option-title_buttons){color:var(--mt-muted)!important}
+#rec1780716421 .t-typography__characteristics{font-family:var(--mt-font-ui,var(--t-text-font,Arial))}
+
+/* Кнопки Store (js-store-btn-styles-1780716421) — без дублей @media */
+#rec1780716421 .t-store__prod-popup__btn-wrapper .t-store__prod-popup__btn,
+#rec1780716421 .t-store__relevants__container .t-store__card__btn:not(.t-store__card__btn_second){background-color:#e6e6e6;background-image:none;border:1px solid #e6e6e6;border-radius:30px;font-family:var(--mt-font-ui);font-size:14px;font-weight:500;transition-duration:.2s;transition-property:background-color,color,border-color,box-shadow,opacity,transform;transition-timing-function:ease-in-out;--button-after-background-color-hover:#191919}
+#rec1780716421 .t-store__prod-popup__btn-wrapper .t-store__prod-popup__btn:hover,
+#rec1780716421 .t-store__relevants__container .t-store__card__btn:not(.t-store__card__btn_second):hover{background-color:#191919;border-color:#191919}
+.t-store__prod-popup__btn-wrapper .t-store__prod-popup__btn .t-btnflex__text,
+.t-store__prod-popup__btn-wrapper .t-store__prod-popup__btn .t-store__card__btn-text,
+.t-store__relevants__container .t-store__card__btn:not(.t-store__card__btn_second) .t-btnflex__text,
+.t-store__relevants__container .t-store__card__btn:not(.t-store__card__btn_second) .t-store__card__btn-text{color:var(--mt-text)}
+.t-store__prod-popup__btn-wrapper .t-store__prod-popup__btn:hover .t-btnflex__text,
+.t-store__prod-popup__btn-wrapper .t-store__prod-popup__btn:hover .t-store__card__btn-text,
+.t-store__relevants__container .t-store__card__btn:not(.t-store__card__btn_second):hover .t-btnflex__text,
+.t-store__relevants__container .t-store__card__btn:not(.t-store__card__btn_second):hover .t-store__card__btn-text{color:#e6e6e6}
+#rec1780716421 .t-store__relevants__container .t-store__card__btn_second{border:1px solid #000;border-radius:4px;transition-duration:.2s;transition-property:background-color,color,border-color,box-shadow,opacity,transform;transition-timing-function:ease-in-out}
+#rec1780716421 .t-store__relevants__container .t-store__card__btn_second .t-btnflex__text,
+#rec1780716421 .t-store__relevants__container .t-store__card__btn_second .t-store__card__btn-text{color:#000}
+
+/* --------------------------------------------------------------------------
+   5. КАРТОЧКИ ТОВАРА / ВЫСОТА СТРОКИ
+   (mt-final-style + mt-align-fix + mt-price-align + card-photo-fix +
+    card-price-fix..fix5 + card-fixed-descr + card-title-fix + descr-14)
+   Оставлены ТОЛЬКО финальные непротиворечащие правила.
+   -------------------------------------------------------------------------- */
+.t-store__card-list{align-items:stretch!important}
+.t-store__card{display:flex!important;flex-direction:column!important}
+.t-store__card>a,
+.t-store__card>a:first-child{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;height:auto!important;overflow:hidden!important}
+.t-store__card__wrap_txt-and-btns,
+.t-store__card__wrap_txt-and-opts,
+.store__card__wrap_txt-and-opts{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+.t-store__card__textwrapper{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+.t-store__card__textwrapper>.js-store-prod-name{margin-top:0!important;align-self:flex-start!important}
+.t-store__card .js-store-prod-name{height:43px!important;min-height:43px!important;overflow:hidden!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;font-size:15px!important;line-height:1.25!important}
+.t-store__card .js-store-prod-descr,
+.t-store__card .t-store__card__descr,
+.t-store__card [class*=prod-descr]{height:47px!important;min-height:47px!important;overflow:hidden!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;align-items:flex-start!important;font-size:14px!important;line-height:1.35!important;letter-spacing:0!important}
+.t-store__card__price-wrapper{margin-top:auto!important;padding-top:8px!important}
+/* Мелкие правки popup (mt-product-style-v1, mt-style-v2, mt-minor-style) */
+body.mt-product h1,
+.t-store__prod-popup__name{font-size:28px!important;font-weight:800!important;color:var(--mt-ink)!important;font-family:var(--mt-font-ui)!important}
+body.mt-product .t-store__prod-popup__descr,
+body.mt-product .t-store__product-snippet__descr{text-align:justify!important}
+.t-store__prod-popup .t-btnflex_type_button,
+.t-store__prod-popup .t-submit{border-radius:9px!important;font-weight:700!important;letter-spacing:0!important}
+.t-store__prod-dimensions,
+.t-store__prod-weight{list-style:none!important;padding-left:0!important}
+.t-store__prod-dimensions li:before,
+.t-store__prod-weight li:before{content:"•";color:var(--mt-accent);font-weight:800;margin-right:7px}
+.t-store__card__price,
+.t-store__prod-popup__price{white-space:nowrap!important}
+.t-store__card__price-currency,
+.t-store__prod-popup__price-currency{margin-left:2px!important;white-space:nowrap!important}
+
+/* --------------------------------------------------------------------------
+   6. CROSS-SELL — единая сетка 6 / 3 колонки
+   (было 4-col + flex-220 + 6-col + 3-col: конфликт сведён к финалу)
+   -------------------------------------------------------------------------- */
+#mt-crosssell{max-width:none!important;width:100%!important;margin:26px auto!important}
+#mt-crosssell h2{display:none!important}
+#mt-crosssell .mt-cs-row{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important;overflow:visible!important}
+#mt-crosssell .mt-cs-card{width:100%!important;flex:none!important}
+#mt-crosssell .mt-cs-card img{height:auto!important;aspect-ratio:1/1!important;object-fit:cover}
+@media(max-width:900px){
+  #mt-crosssell .mt-cs-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  #mt-crosssell .mt-cs-p{white-space:nowrap!important;font-size:13px!important;letter-spacing:-.01em!important}
+  #mt-crosssell .mt-cs-n{font-size:12px!important;line-height:1.3!important}
+}
+
+/* --------------------------------------------------------------------------
+   7. НАВИГАЦИЯ ТОВАРА / КАТАЛОГ / МЕНЮ
+   (mt-nav-font-fix + mt-nav-center + mt-ugc-v5 prodnav + header-contact-align +
+    mt-drop-style + mt-mobile-cat-sub)
+   -------------------------------------------------------------------------- */
+#mt-prodnav{font-family:var(--mt-font-ui)!important;font-size:12px;line-height:1.5;color:var(--mt-muted);margin:6px 0 0 23px!important;padding:0!important;max-width:calc(100vw - 46px)!important;box-sizing:border-box!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+#mt-prodnav a{color:var(--mt-muted)!important;text-decoration:none}
+#mt-prodnav a:hover{color:var(--mt-accent)!important;text-decoration:underline}
+/* mt-nav-center (возвращено после ревью 15.12): без сдвига breadcrumb уедет */
+#mt-prodnav{transform:translateY(-45px)}
+@media(max-width:900px){#mt-prodnav{max-width:calc(100vw - 32px)!important;margin-left:16px!important}}
+#mt-catalog-drop{left:0!important;right:auto!important;text-align:left!important;background:rgba(0,0,0,.85)!important;border-color:#333!important}
+#mt-catalog-drop a{display:block!important;text-align:left!important;color:#fff!important}
+#mt-catalog-drop a:hover{color:var(--mt-accent)!important;background:rgba(226,96,47,.15)!important}
+@media(max-width:900px){
+  #mt-catalog-drop,.tmenu-mobile #mt-catalog-drop,body .t-menu__link-wrapper #mt-catalog-drop{display:block!important;position:static!important;background:transparent!important;padding:8px 0 16px 18px!important;box-shadow:none!important}
+  #mt-catalog-drop a{display:block!important;padding:6px 0!important;color:#9a9a9a!important;text-decoration:none!important;font-size:16px!important}
+  #mt-catalog-drop a:hover{color:var(--mt-accent)!important}
+}
+#rec1782902401 .t-menu-base__button a.t-btnflex,
+#rec1782902401 .t-menu-base__button a.t-btnflex_type_button,
+#rec1782902401 .t-menu-base__button a.t-btnflex_type_button2{font:600 13px Unbounded,Arial,sans-serif;letter-spacing:.01em!important;font-weight:600!important;align-items:center!important;gap:8px!important;padding:7px 15px!important;line-height:1!important;border-radius:30px!important}
+#rec1782902401 .t-menu-base__button .t-btnflex__icon{width:16px!important;height:16px!important;flex:0 0 16px!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;display:inline-block!important;vertical-align:middle!important}
+#rec1782902401 .t-menu-base__button .t-btnflex__text{font-size:12px!important;line-height:1!important}
+
+/* --------------------------------------------------------------------------
+   8. ПЕРЕКЛЮЧАТЕЛЬ КОЛЛЕКЦИЙ MAN / GRL / ВСЕ
+   -------------------------------------------------------------------------- */
+#mt-gender-switch{font-family:var(--mt-font-ui);margin:0 0 4px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+#mt-gender-switch .mt-gs-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b6b6b6;margin:0 0 9px}
+#mt-gender-switch .mt-gs-seg{display:inline-flex;background:#232323;border:1px solid #3a3a3a;border-radius:30px;padding:3px;gap:2px;white-space:nowrap}
+#mt-gender-switch .mt-gs-seg button{font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;padding:8px 16px;border:0;border-radius:30px;background:transparent;color:#9a9a9a;cursor:pointer;line-height:1;transition:background .18s,color .18s}
+#mt-gender-switch .mt-gs-seg button:hover{color:#fff}
+#mt-gender-switch .mt-gs-seg button.on{background:var(--mt-accent);color:#fff;box-shadow:0 2px 8px rgba(226,96,47,.35)}
+#mt-gender-switch .mt-gs-hint{font-size:11px;color:#6f6f6f;margin:8px 0 0;line-height:1.4}
+@media(max-width:640px){#mt-gender-switch .mt-gs-seg button{padding:8px 13px;font-size:11px}}
+
+/* --------------------------------------------------------------------------
+   9. ФУТЕР / КОНТАКТЫ / ПРОДАННЫЕ
+   (mt-footer-css-normalize + footer-sale + footer-2col + gap-killer)
+   -------------------------------------------------------------------------- */
+#rec1550521401 .tn-elem[data-elem-id="176245248769936900"]{left:300px!important;top:59px!important}
+#rec1550521401 .tn-elem[data-elem-id="176245248767232070"]{left:270px!important;top:59px!important}
+#rec1550521401 .tn-elem[data-elem-id="176245256035335360"]{left:500px!important;top:59px!important}
+#rec1550521401 .tn-elem[data-elem-id="176245253649837300"]{left:470px!important;top:59px!important}
+#rec1550521401 .tn-elem[data-elem-id="176245270822186520"]{left:680px!important;top:59px!important}
+#rec1550521401 .tn-elem[data-elem-id="1762452453898"]{left:860px!important;top:59px!important}
+#rec1550521401 .tn-elem[data-elem-id="1762452442490"]{left:830px!important;top:59px!important}
+a[href*="%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B5"]{color:var(--mt-accent)!important}
+a[href*="%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B5"]:hover{color:#fff!important}
+#rec1817139781{display:none!important;height:0!important;padding:0!important;margin:0!important;visibility:hidden!important}
+@media(max-width:900px){
+  .legal{display:block!important;text-align:left!important;margin:10px 0 0!important}
+  .legal a{display:block!important;margin:6px 0!important;font-size:12px!important;line-height:1.4!important}
+}
+
+/* --------------------------------------------------------------------------
+   10. ЦВЕТОВЫЕ СВОТЧИ И ОПЦИИ  [группа дублей]
+   (mt-color-swatches + -extra + mt-swatch-checkmark + mt-color-option-grid +
+    mt-option-style-v2 + mt-option-style-global + mt-photo-option-caption +
+    mt-sock-final + mt-chip-css)
+   Один цвет = одно правило, все регистровые варианты values собраны вместе.
+   -------------------------------------------------------------------------- */
+.t-product__option-item_color{position:relative}
+.t-product__option-item_color .t-product__option-title{position:relative;padding-left:26px!important;line-height:24px!important;min-height:24px}
+.t-product__option-item_color .t-product__option-title:before{content:'';position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:4px;border:1px solid rgba(0,0,0,.18);box-sizing:border-box}
+.t-product__option-variants_image{display:flex!important;flex-wrap:wrap;gap:10px!important}
+.t-product__option-item_image{display:inline-flex!important;flex-direction:column!important;align-items:center!important;width:62px!important;margin:0!important;padding:0!important}
+.t-product__option-item_image .t-product__option-checkmark{width:46px!important;height:46px!important;border-radius:8px!important;border:1px solid rgba(0,0,0,.12)!important;box-sizing:border-box!important}
+.t-product__option-item_image .t-product__option-title{display:block!important;font-size:10px!important;line-height:1.2!important;color:var(--mt-muted)!important;text-align:center!important;margin-top:4px!important;padding-left:0!important;min-height:0!important}
+.t-product__option-item_active .t-product__option-checkmark{outline:2px solid var(--mt-accent)!important;outline-offset:2px}
+.t-product__option-variants_buttons .t-product__option-item,
+.t-product__option-variants_simple .t-product__option-item{cursor:default!important}
+.t-product__option-variants_simple .t-product__option-checkmark{display:none!important}
+.t-product__option-variants_simple .t-product__option-title{display:inline-block!important;min-width:38px;text-align:center;padding:6px 8px!important;border:1px solid #ddd!important;border-radius:7px!important;font-weight:600!important}
+.t-product__option-variants_simple .t-product__option-item_active .t-product__option-title{background:var(--mt-accent)!important;color:#fff!important;border-color:var(--mt-accent)!important;outline:2px solid var(--mt-accent)!important;outline-offset:2px}
+.t-product__option-item_image .t-product__option-title{position:static!important;margin-top:5px!important}
+.mt-sock-ic .t-product__option-title{display:none!important}
+.mt-opt-color .t-product__option-item,
+.mt-opt-size .t-product__option-item{user-select:none!important;-webkit-user-select:none!important}
+.mt-opt-size .t-product__option-item{border:0!important;background:transparent!important;padding:0!important}
+.mt-opt-color .t-product__option-title_image{padding:0!important;background:transparent!important;color:#111!important;font-weight:400!important;white-space:normal!important;display:block!important;max-width:64px!important;margin:0 auto!important;text-align:center!important;line-height:1.1!important;font-size:10px!important;overflow-wrap:anywhere!important}
+.mt-opt-color .t-product__option-item_image:hover .t-product__option-title{display:inline!important;position:static!important;background:transparent!important;color:#111!important;padding:0!important;border-radius:0!important;transform:none!important;text-decoration:none!important;font-weight:400!important}
+.mt-opt-color .t-product__option-item_image:hover .t-product__option-title:after{display:none!important}
+.mt-opt-size .t-product__option-item:has(input:checked) .t-product__option-title{background:var(--mt-accent)!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:2px 8px!important;font-weight:600!important}
+.mt-title-color{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.18);vertical-align:middle;margin-left:8px}
+.mt-title-color:first-of-type{margin-left:10px}
+
+/* --- Палитра: :before + checkmark в одном правиле на цвет --- */
+label:has(input[name="Цвет"][value="Белый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="белый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Белый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="белый"]) .t-product__option-checkmark{background-color:#FFFFFF!important}
+label:has(input[name="Цвет"][value="Чёрный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="чёрный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="черный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Чёрный"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="чёрный"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="черный"]) .t-product__option-checkmark{background-color:#0A0A0A!important}
+label:has(input[name="Цвет"][value="Синий"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="синий"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Тёмно-синий"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="темно-синий"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Синий"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="синий"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Тёмно-синий"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="темно-синий"]) .t-product__option-checkmark{background-color:#1B2A4A!important}
+label:has(input[name="Цвет"][value="Рыжий"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Оранжевый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Рыжий"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Оранжевый"]) .t-product__option-checkmark{background-color:#E8731A!important}
+label:has(input[name="Цвет"][value="Горчичный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Горчичный"]) .t-product__option-checkmark{background-color:#D4A017!important}
+label:has(input[name="Цвет"][value="Серый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="серый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="серая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Серый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="серый"]) .t-product__option-checkmark{background-color:#9b9b9b!important}
+label:has(input[name="Цвет"][value="Серый меланж"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="серый меланж"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Серый меланж"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="серый меланж"]) .t-product__option-checkmark{background-color:#b8b8b8!important}
+label:has(input[name="Цвет"][value="светло-серый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="светло-серый"]) .t-product__option-checkmark{background-color:#D8D8D8!important}
+label:has(input[name="Цвет"][value="тёмно-серый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="темно-серый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="тёмно-серый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="темно-серый"]) .t-product__option-checkmark{background-color:#6b6b6b!important}
+label:has(input[name="Цвет"][value="серый графит"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Графит"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="серый графит"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Графит"]) .t-product__option-checkmark{background-color:#4a4a4a!important}
+label:has(input[name="Цвет"][value="Бежевый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Бежевый"]) .t-product__option-checkmark{background-color:#E8D9BF!important}
+label:has(input[name="Цвет"][value="Коричневый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Коричневый"]) .t-product__option-checkmark{background-color:#6B4423!important}
+label:has(input[name="Цвет"][value="Бордовый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Бордовый"]) .t-product__option-checkmark{background-color:#6B1E2E!important}
+label:has(input[name="Цвет"][value="Красный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Красный"]) .t-product__option-checkmark{background-color:#B3202A!important}
+label:has(input[name="Цвет"][value="Розовый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="розовая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Розовый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="розовая"]) .t-product__option-checkmark{background-color:#F4A6C0!important}
+label:has(input[name="Цвет"][value="Терракотовый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Терракотовый"]) .t-product__option-checkmark{background-color:#A0523D!important}
+label:has(input[name="Цвет"][value="Жёлтый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Жёлтый"]) .t-product__option-checkmark{background-color:#F5D547!important}
+label:has(input[name="Цвет"][value="Лайм"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="лайм"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Лайм"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="лайм"]) .t-product__option-checkmark{background-color:#B5E61D!important}
+label:has(input[name="Цвет"][value="Зелёный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="зелёная"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="зелёный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Зелёный"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="зелёная"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="зелёный"]) .t-product__option-checkmark{background-color:#2E8B57!important}
+label:has(input[name="Цвет"][value="Бирюзовый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Бирюзовый"]) .t-product__option-checkmark{background-color:#2BA6A0!important}
+label:has(input[name="Цвет"][value="Фиолетовый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Фиолетовый"]) .t-product__option-checkmark{background-color:#6A3D9A!important}
+label:has(input[name="Цвет"][value="Голубой"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="голубая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Голубой"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="голубая"]) .t-product__option-checkmark{background-color:#8EC9F0!important}
+label:has(input[name="Цвет"][value="Оливковый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="оливковый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="олавковый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Оливковый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="оливковый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="олавковый"]) .t-product__option-checkmark{background-color:#6B6B2F!important}
+label:has(input[name="Цвет"][value="лососевая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="лососевая"]) .t-product__option-checkmark{background-color:#D9756B!important}
+label:has(input[name="Цвет"][value="Варёный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Варёный"]) .t-product__option-checkmark{background-color:#c97b6a!important}
+label:has(input[name="Цвет"][value="салатовая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="салатовая"]) .t-product__option-checkmark{background-color:#A4E01B!important}
+
+/* --------------------------------------------------------------------------
+   11. HERO / БАННЕР / ПЕРЕХОДЫ / О НАС
+   (mt-hero-tight + mt-hero-wide + mt-banner-vw-fix + mt-transition-half/svg +
+    mt-about-style + mt-about-mobile-fix + mt-mobile-price + mt-hide-news)
+   -------------------------------------------------------------------------- */
+/* финальное состояние hero: left:0 / width:100% / transform:none (hero-tight+wide+banner-vw) */
+#rec1519889921 .tn-elem__15198899211762329522850,
+#rec1519889921 .t396__artboard .tn-elem__15198899211762329522850{left:0!important;right:0!important;width:100%!important;max-width:none!important;top:14px!important;height:470px!important;transform:none!important;border-radius:0!important}
+#rec1519889921 .tn-elem__15198899211762329522850 .t-bgimg{background-size:contain!important;border-radius:0!important}
+#rec1519889921 .tn-elem__15198899211762329522850 .tn-atom{border-radius:0!important}
+#rec1519889921 #mt-banner-carousel{position:absolute!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;margin-left:0!important;transform:none!important}
+#rec1520244201{margin-top:-28px!important}
+#rec1520422041 .tn-elem__1520422041176233496934{height:28px!important;top:0!important}
+#rec1520422041 .tn-elem__1520422041176233496934 .tn-atom{height:28px!important;background-size:cover!important;background-position:center!important}
+/* конфликт 130px (transition-half) vs 28px (svg) решён в пользу live-значения svg: 28px */
+#rec1520422041 .t396__artboard,#rec1520422041 .t396__carrier,#rec1520422041 .t396__filter{height:28px!important}
+#rec1520422041{height:28px!important}
+#rec1520422041 .tn-elem__15204220411762334969348{left:0!important;width:100%!important;height:28px!important}
+#rec1520422041 .tn-elem__15204220411762334969348 .tn-atom{height:28px!important;overflow:hidden!important}
+#rec1520422041 .tn-elem__15204220411762334969348 img.tn-atom__img{height:28px!important;width:100%!important;object-fit:fill!important}
+#rec1520244201{background:#fff!important}
+#rec1520244201 .t396__artboard,#rec1520244201 .t396__carrier,#rec1520244201 .t396__filter{background-color:#fff!important}
+#rec1520244201 .tn-elem__15202442011762333325430{top:56px!important}
+#rec1520244201 .tn-elem__15202442011762333325430 .tn-atom{color:var(--mt-muted)!important}
+#rec1520244201 .tn-elem__15202442011762333325430 .tn-atom span{color:var(--mt-ink)!important}
+#rec1520244201 .tn-elem__15202442011762333325430 .tn-atom span[style*="226, 96, 47"]{color:#fff!important}
+#rec1520244201 .tn-elem__15202442011762333764950,#rec1520422041{display:none!important}
+#rec1522082651{display:none!important}
+@media(max-width:640px){
+  #rec1520244201 .tn-elem__15202442011762333325430{left:16px!important;width:calc(100% - 32px)!important;top:14px!important}
+  #rec1520244201 .tn-atom{font-size:13px!important;line-height:1.35!important;overflow:visible!important}
+  #rec1520244201 .t396__artboard,#rec1520244201 .t396__carrier,#rec1520244201 .t396__filter{height:auto!important;min-height:260px!important}
+}
+@media(max-width:900px){
+  #rec1520244201 .t396__artboard,#rec1520244201 .t396__carrier,#rec1520244201 .t396__filter{height:420px!important;min-height:420px!important}
+  #rec1520244201{height:420px!important}
+  #rec1520244201 .tn-elem__15202442011762333325430{left:16px!important;width:calc(100% - 32px)!important;top:14px!important}
+  #rec1520244201 .tn-elem__15202442011762333325430 .tn-atom{font-size:14px!important;line-height:1.4!important;white-space:normal!important;overflow:visible!important}
+  #rec1520244201 .tn-elem__15202442011762333325430 .tn-atom span{font-size:14px!important;line-height:1.4!important}
+}
+
+/* --------------------------------------------------------------------------
+   12. UGC / ЛАЙВ-ФОРМА / МОДАЛКА
+   (mt-ugc-form-polish + mt-ugc-style + mt-ugc-v5-form-polish + ugc-prompt)
+   -------------------------------------------------------------------------- */
+.mt-live-modal.on{background:rgba(10,10,10,.72)!important;backdrop-filter:blur(4px)}
+.mt-live-box{max-width:430px!important;padding:22px 24px!important;border-radius:14px!important;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mt-live-box h4{font-size:20px;margin:0 0 6px}
+.mt-live-box .sub{font-size:13px;color:var(--mt-muted);margin:0 0 10px;line-height:1.4}
+.mt-live-box .win{display:inline-block;background:#fff4ee;color:#8a3a12;border-radius:20px;padding:4px 11px;font-size:11px;margin-bottom:12px}
+.mt-live-drop{background:#fff!important;border:1.5px dashed var(--mt-accent)!important;border-radius:10px!important;padding:24px 12px!important;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.mt-live-drop .ico{font-size:26px}.mt-live-drop .t1{font-weight:700;font-size:14px}.mt-live-drop .t2{font-size:11px;color:#999}
+.mt-live-box input[type=text]{border:1px solid #ddd;border-radius:8px;padding:11px 12px;font-size:13px;width:100%;box-sizing:border-box;margin-top:10px}
+.mt-live-box .hint{font-size:11px;color:#999;margin-top:5px}
+.mt-live-box .agree{font-size:11px;color:var(--mt-muted);line-height:1.45;margin:12px 0}
+.mt-live-box .mt-live-rule{font-size:10px!important;color:#8a8a8a!important;background:#f7f7f5!important;border-radius:8px!important;padding:9px 11px!important;margin:0 0 12px!important}
+.mt-live-box .go{background:var(--mt-accent)!important;color:#fff!important;border:0!important;border-radius:8px!important;padding:13px!important;width:100%!important;font-weight:700!important;font-size:14px!important}
+.mt-live-box .x{background:transparent!important;color:#999!important;border:0!important;font-size:12px!important;margin-top:8px!important}
+#mt-ugc-v5,#mt-ugc-v5 *,.mt-ugc-v5 *{box-sizing:border-box!important}
+#mt-ugc-v5{max-width:100vw!important;width:100vw!important;overflow-x:hidden!important;padding:12px!important}
+#mt-ugc-v5 .card,.mt-ugc-v5 .card{width:min(420px,calc(100vw - 24px))!important;max-width:100%!important;padding:20px!important;overflow-x:hidden!important;box-sizing:border-box!important;border-radius:14px!important}
+#mt-ugc-v5 .card .go,.mt-ugc-v5 .go{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:13px!important;min-height:46px!important;font-size:15px!important}
+#mt-ugc-v5 .card input[type=text],#mt-ugc-v5 .card textarea,#mt-ugc-v5 .card .zone,.mt-ugc-v5 input[type=text]{width:100%!important;max-width:100%!important;box-sizing:border-box!important;min-height:44px!important;padding:10px 12px!important;font-size:15px!important}
+.mt-ugc-v5 .zone{min-height:120px!important;padding:12px!important;margin:10px 0!important}
+.mt-ugc-v5 .zone img{max-height:180px!important;width:auto!important;margin:8px auto!important;display:block!important}
+.mt-ugc-v5 .card{max-height:calc(100vh - 32px)!important;overflow:auto!important}
+.mt-ugc-v5 .fine{font-size:12px!important;line-height:1.4!important;color:#777!important}
+.mt-ugc-prompt{font:14px/1.5 var(--mt-font-ui);color:var(--mt-muted);margin:18px 0 0}
+.mt-ugc-prompt a{color:var(--mt-accent);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(226,96,47,.5);cursor:pointer}
+.mt-ugc-prompt a:hover{border-bottom-style:solid}
+@media(max-width:900px){#mt-ugc-v5{padding:8px!important}#mt-ugc-v5 .card{width:calc(100vw - 16px)!important;padding:16px!important}}
+@media(max-width:640px){
+  #mt-ugc-v5{padding:0!important;align-items:stretch!important}
+  #mt-ugc-v5 .card,.mt-ugc-v5 .card{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:18px 16px calc(18px + env(safe-area-inset-bottom))!important}
+  .mt-ugc-v5 .zone img{max-height:36vh!important}
+  .mt-ugc-v5 input[type=text]{font-size:16px!important}
+  .mt-ugc-v5 .x{position:sticky!important;top:0!important;float:right!important}
+}
+
+/* --------------------------------------------------------------------------
+   13. КАРУСЕЛЬ / A11Y / ВИДЖЕТ POS
+   -------------------------------------------------------------------------- */
+@media(max-width:900px){
+  .mt-track .mt-card{flex:0 0 calc((100% - 28px)/3)!important;min-width:0!important}
+  .mt-card .mt-p,.mt-card [class*=price]{white-space:nowrap!important;font-size:15px!important;letter-spacing:-.01em!important}
+  .mt-card .mt-t{font-size:13px!important;line-height:1.3!important}
+}
+#mt-work-notice{display:none!important}
+body{padding-top:0!important}
+.t-menu-base_positionfixed{top:0!important}
+.t-menu__link-item{color:#a6a6a6!important}
+.t-menu__link-item:hover,.t-menu__link-item:focus-visible{color:#fff!important}
+a[href="/privacy"],a[href="/agreement"],a[href="/cookie"]{min-height:24px!important;display:inline-flex!important;align-items:center!important}
+.t706__carticon:not([class*="t-menuwidgeticons__button_hidden"]),
+.t1002__wishlisticon:not([class*="t-menuwidgeticons__button_hidden"]),
+.t985__search-widget-button:not([class*="t-menuwidgeticons__button_hidden"]),
+.tlk-userbar{top:100px}
+
+/* ==========================================================================
+   УДАЛЕНО: phone-mask-style (29 КБ — чужой стиль маски телефона),
+   mt-carousel-infinite (пусто), mt-title-adaptive (белый текст для тёмной
+   поверхности — конфликтует со светлым каноном; .mt-title-color сохранён).
+   ========================================================================== */
