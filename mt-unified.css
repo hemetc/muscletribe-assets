@@ -83,7 +83,7 @@ html body.t-body .t-store__prod-popup__price_old,
    -------------------------------------------------------------------------- */
 #rec1780716421 .t-store__prod-popup__name{font-family:var(--mt-font-ui)!important;font-size:28px!important;font-weight:800!important;color:var(--mt-ink)!important}
 #rec1780716421 .t-store__relevants__title,
-#rec1780716421 .t-store__card__title{font-family:var(--mt-font-ui)!important;font-size:16px!important;font-weight:600!important;color:var(--mt-ink)!important}
+#rec1780716421 .t-store__card__title{font-family:var(--mt-font-ui)!important;font-size:16px!important;font-weight:600!important;color:#f2f2f2!important}
 #rec1780716421 .t-store__prod-popup__text,
 #rec1780716421 .t-store__card__descr{font-family:var(--mt-font-ui)!important;font-size:14px!important;font-weight:400!important;color:#e8e8e8!important}
 #rec1780716421 .t-store__prod-popup__price,
