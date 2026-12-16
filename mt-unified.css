@@ -302,8 +302,10 @@ label:has(input[name="Цвет"][value="темно-серый"]) .t-product__opt
 label:has(input[name="Цвет"][value="тёмно-серый"]) .t-product__option-checkmark,
 label:has(input[name="Цвет"][value="темно-серый"]) .t-product__option-checkmark{background-color:#6b6b6b!important}
 label:has(input[name="Цвет"][value="серый графит"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Серый графит"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Графит"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="серый графит"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Серый графит"]) .t-product__option-checkmark,
 label:has(input[name="Цвет"][value="Графит"]) .t-product__option-checkmark{background-color:#40474d!important}
 label:has(input[name="Цвет"][value="Тёмный графит"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="темный графит"]) .t-product__option-title:before,
