@@ -389,6 +389,14 @@ label:has(input[name="Цвет"][value="Фуксия"]) .t-product__option-title
 label:has(input[name="Цвет"][value="фуксия"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Фуксия"]) .t-product__option-checkmark,
 label:has(input[name="Цвет"][value="фуксия"]) .t-product__option-checkmark{background-color:#D63A8A!important}
+label:has(input[name="Цвет"][value="Олива"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="олива"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Оливковый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="оливковый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Олива"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="олива"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Оливковый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="оливковый"]) .t-product__option-checkmark{background-color:#6B7A3A!important}
 label:has(input[name="Цвет"][value="Серая варёнка"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="серая варёнка"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Серая варенка"]) .t-product__option-title:before,
