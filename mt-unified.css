@@ -252,8 +252,12 @@ a[href*="%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B5"]:hover{color:#f
 /* --- Палитра: :before + checkmark в одном правиле на цвет --- */
 label:has(input[name="Цвет"][value="Белый"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="белый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Белая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="белая"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Белый"]) .t-product__option-checkmark,
-label:has(input[name="Цвет"][value="белый"]) .t-product__option-checkmark{background-color:#FFFFFF!important}
+label:has(input[name="Цвет"][value="белый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Белая"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="белая"]) .t-product__option-checkmark{background-color:#FFFFFF!important}
 label:has(input[name="Цвет"][value="Чёрный"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="чёрный"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="черный"]) .t-product__option-title:before,
@@ -262,12 +266,20 @@ label:has(input[name="Цвет"][value="чёрный"]) .t-product__option-check
 label:has(input[name="Цвет"][value="черный"]) .t-product__option-checkmark{background-color:#0A0A0A!important}
 label:has(input[name="Цвет"][value="Синий"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="синий"]) .t-product__option-title:before,
-label:has(input[name="Цвет"][value="Тёмно-синий"]) .t-product__option-title:before,
-label:has(input[name="Цвет"][value="темно-синий"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Синяя"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="синяя"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Синий"]) .t-product__option-checkmark,
 label:has(input[name="Цвет"][value="синий"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Синяя"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="синяя"]) .t-product__option-checkmark{background-color:#2E5AAC!important}
+label:has(input[name="Цвет"][value="Тёмно-синий"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="темно-синий"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Тёмно-синяя"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="тёмно-синяя"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Тёмно-синий"]) .t-product__option-checkmark,
-label:has(input[name="Цвет"][value="темно-синий"]) .t-product__option-checkmark{background-color:#1B2A4A!important}
+label:has(input[name="Цвет"][value="темно-синий"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Тёмно-синяя"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="тёмно-синяя"]) .t-product__option-checkmark{background-color:#1B2A4A!important}
 label:has(input[name="Цвет"][value="Рыжий"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Оранжевый"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Рыжий"]) .t-product__option-checkmark,
@@ -292,13 +304,21 @@ label:has(input[name="Цвет"][value="темно-серый"]) .t-product__opt
 label:has(input[name="Цвет"][value="серый графит"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Графит"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="серый графит"]) .t-product__option-checkmark,
-label:has(input[name="Цвет"][value="Графит"]) .t-product__option-checkmark{background-color:#4a4a4a!important}
+label:has(input[name="Цвет"][value="Графит"]) .t-product__option-checkmark{background-color:#40474d!important}
+label:has(input[name="Цвет"][value="Тёмный графит"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="темный графит"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Тёмный графит"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="темный графит"]) .t-product__option-checkmark{background-color:#424348!important}
 label:has(input[name="Цвет"][value="Бежевый"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Бежевый"]) .t-product__option-checkmark{background-color:#E8D9BF!important}
 label:has(input[name="Цвет"][value="Коричневый"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Коричневый"]) .t-product__option-checkmark{background-color:#6B4423!important}
 label:has(input[name="Цвет"][value="Бордовый"]) .t-product__option-title:before,
-label:has(input[name="Цвет"][value="Бордовый"]) .t-product__option-checkmark{background-color:#6B1E2E!important}
+label:has(input[name="Цвет"][value="Бордо"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="бордо"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Бордовый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Бордо"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="бордо"]) .t-product__option-checkmark{background-color:#6B1E2E!important}
 label:has(input[name="Цвет"][value="Красный"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Красный"]) .t-product__option-checkmark{background-color:#B3202A!important}
 label:has(input[name="Цвет"][value="Розовый"]) .t-product__option-title:before,
@@ -320,7 +340,17 @@ label:has(input[name="Цвет"][value="Зелёный"]) .t-product__option-che
 label:has(input[name="Цвет"][value="зелёная"]) .t-product__option-checkmark,
 label:has(input[name="Цвет"][value="зелёный"]) .t-product__option-checkmark{background-color:#2E8B57!important}
 label:has(input[name="Цвет"][value="Бирюзовый"]) .t-product__option-title:before,
-label:has(input[name="Цвет"][value="Бирюзовый"]) .t-product__option-checkmark{background-color:#2BA6A0!important}
+label:has(input[name="Цвет"][value="бирюзовый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Мятная"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="мятная"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Мятный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="мятный"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Бирюзовый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="бирюзовый"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Мятная"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="мятная"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Мятный"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="мятный"]) .t-product__option-checkmark{background-color:#7ED9C4!important}
 label:has(input[name="Цвет"][value="Фиолетовый"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="Фиолетовый"]) .t-product__option-checkmark{background-color:#6A3D9A!important}
 label:has(input[name="Цвет"][value="Голубой"]) .t-product__option-title:before,
@@ -339,6 +369,36 @@ label:has(input[name="Цвет"][value="Варёный"]) .t-product__option-tit
 label:has(input[name="Цвет"][value="Варёный"]) .t-product__option-checkmark{background-color:#c97b6a!important}
 label:has(input[name="Цвет"][value="салатовая"]) .t-product__option-title:before,
 label:has(input[name="Цвет"][value="салатовая"]) .t-product__option-checkmark{background-color:#A4E01B!important}
+
+/* 2026-12-16 catalog-prichezka: недостающие цвета (убирают серый fallback) */
+label:has(input[name="Цвет"][value="лососевая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Лососевая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="лососевый"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="лососевая"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Лососевая"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="лососевый"]) .t-product__option-checkmark{background-color:#F2A68A!important}
+label:has(input[name="Цвет"][value="Чёрно-синяя"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Чёрно-синяя"]) .t-product__option-checkmark{background:linear-gradient(135deg,#111 50%,#1B2A4A 50%)!important}
+label:has(input[name="Цвет"][value="Бело-чёрная"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Бело-чёрная"]) .t-product__option-checkmark{background:linear-gradient(135deg,#fff 50%,#111 50%)!important}
+label:has(input[name="Цвет"][value="Чёрно-белая"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Чёрно-белая"]) .t-product__option-checkmark{background:linear-gradient(135deg,#111 50%,#fff 50%)!important}
+label:has(input[name="Цвет"][value="Фуксия"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="фуксия"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Фуксия"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="фуксия"]) .t-product__option-checkmark{background-color:#D63A8A!important}
+label:has(input[name="Цвет"][value="Серая варёнка"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="серая варёнка"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Серая варенка"]) .t-product__option-title:before,
+label:has(input[name="Цвет"][value="Серая варёнка"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="серая варёнка"]) .t-product__option-checkmark,
+label:has(input[name="Цвет"][value="Серая варенка"]) .t-product__option-checkmark{background-color:#565d67!important}
+
+/* 2026-12-16 catalog-prichezka: hover/layout стабилизация color-buttons (против "расползания") */
+.t-product__option-variants_buttons .t-product__option-item_color .t-product__option-title,
+.t-product__option-variants_buttons .t-product__option-item_color .t-product__option-title:before{transition:none!important}
+.t-product__option-variants_buttons .t-product__option-item_color:hover .t-product__option-title,
+.t-product__option-variants_simple .t-product__option-item_color:hover .t-product__option-title{transform:none!important}
 
 /* --------------------------------------------------------------------------
    11. HERO / БАННЕР / ПЕРЕХОДЫ / О НАС
