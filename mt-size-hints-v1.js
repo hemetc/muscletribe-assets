@@ -34,6 +34,9 @@ setTimeout(function () {
     '262652844513': 'tshirt', // Barbell Snake
     '965087148033': 'tshirt', // Hardcore 4 Life (варёная)
     '895046640583': 'tshirt', // Hardcore 4 Life (синяя варёная)
+    '409101202933': 'tshirt', // Muscle Mommy (варёная, лососевая)
+    '679168400673': 'tshirt', // Muscle Mommy (варёная, тёмно-серая)
+    '321984862943': 'tshirt', // Muscle Mommy (варёная, синяя)
     '628965365953': 'tshirt', // Too Low for the Gym
     '582486843052': 'tshirt', // Strength Unleashed
     '692269322743': 'tshirt', // Caffeine & Creatine
