@@ -35,21 +35,13 @@ setTimeout(function () {
     '965087148033': 'tshirt', // Hardcore 4 Life (варёная)
     '895046640583': 'tshirt', // Hardcore 4 Life (синяя варёная)
     '628965365953': 'tshirt', // Too Low for the Gym
-    '309131892153': 'tshirt', // Barbell Time
+    '582486843052': 'tshirt', // Strength Unleashed
     '692269322743': 'tshirt', // Caffeine & Creatine
     '427357416573': 'tshirt', // Tribal
     '791359473273': 'tshirt', // Tribal (серый меланж)
     '495778536453': 'tshirt', // WPSO / WPC
     '809134885162': 'tshirt', // Strength is Earned
-    '904709462272': 'tshirt', // Lift Heavy / Recover Fully
-    '582486843052': 'tshirt', // (из каталога, оверсайз-ряд)
-    '148094084563': 'tshirt', // (из каталога)
-    '989610139903': 'tshirt', // (из каталога)
-    '851325051973': 'tshirt', // (из каталога)
-    '118335771773': 'tshirt', // (из каталога)
-    '957413101413': 'tshirt', // (из каталога)
-    '464071867153': 'tshirt', // (из каталога)
-    '176201141963': 'tshirt'  // (из каталога)
+    '904709462272': 'tshirt' // Lift Heavy / Recover Fully
   };
   var EST = { XXS: 1, XS: 1, XXXL: 1, XXXXL: 1 };
 
@@ -140,7 +132,28 @@ setTimeout(function () {
   var cols = (cat === 'tshirt' || cat === 'womens_tshirt')
     ? ['A: длина', 'B: грудь']
     : ['A: длина', 'B: грудь', 'C: рукав'];
-  var rows = Object.keys(D[cat]).filter(hasData).map(function (s) {
+  // Фактические размеры карточки: показываем в таблице только их (US-EUR: XXS-44, 2XL-56 …)
+  function normSize(x) {
+    var s = String(x || '').trim().toUpperCase().split(/[-\s]/)[0];
+    if (s === '2XL') return 'XXL';
+    if (s === '3XL') return 'XXXL';
+    if (s === '4XL') return 'XXXXL';
+    return s;
+  }
+  var pageSizes = {};
+  [].slice.call(document.querySelectorAll('select option')).forEach(function (o) {
+    var k = normSize(o.value || o.textContent);
+    if (D[cat][k]) pageSizes[k] = 1;
+  });
+  [].slice.call(document.querySelectorAll('.t-product__option-title')).forEach(function (e) {
+    var k = normSize(e.textContent);
+    if (D[cat][k]) pageSizes[k] = 1;
+  });
+  var hasPageSizes = Object.keys(pageSizes).length > 0;
+
+  var rows = Object.keys(D[cat]).filter(function (s) {
+    return hasData(s) && (!hasPageSizes || pageSizes[s]);
+  }).map(function (s) {
     var v = D[cat][s], mark = EST[s] ? '*' : '';
     return '<tr><td style="text-align:center">' + s + '</td>' + v.map(function (x) {
       return '<td style="text-align:center">' + x + mark + '</td>';
