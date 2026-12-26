@@ -151,31 +151,74 @@ setTimeout(function () {
     return hasData(s) && (!hasPageSizes || pageSizes[s]);
   }).map(function (s) {
     var v = D[cat][s], mark = EST[s] ? '*' : '';
-    return '<tr><td style="text-align:center">' + s + '</td>' + v.map(function (x) {
-      return '<td style="text-align:center">' + x + mark + '</td>';
+    return '<tr><td style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.08)">' + s + '</td>' + v.map(function (x) {
+      return '<td style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.08)">' + x + mark + '</td>';
     }).join('') + '</tr>';
   }).join('');
 
   var mod = document.createElement('div');
   mod.id = 'mt-size-modal';
-  mod.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:none;align-items:center;justify-content:center;';
-  mod.innerHTML = '<div style="background:#fff;color:#111;padding:24px;max-width:560px;width:90%;max-height:80vh;overflow:auto;position:relative;font:14px/1.5 Arial">' +
-    '<button id="mt-size-close" style="position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;cursor:pointer">&times;</button>' +
-    '<h3 style="margin:0 0 12px">Размерная сетка</h3>' +
-    (IMG[cat] ? '<img src="' + IMG[cat] + '" alt="Схема замеров" style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto 12px">' : '') +
-    '<table style="border-collapse:collapse;width:100%"><tr><th style="text-align:center">Размер</th>' +
-    cols.map(function (x) { return '<th style="text-align:center">' + x + '</th>'; }).join('') + '</tr>' + rows + '</table>' +
-    '<p style="margin:12px 0 0">* ориентир, уточняем по образцу. A — длина, B — грудь' +
-    (cat === 'hoodie' ? ', C — рукав' : '') + '. Сомневаетесь — напишите, подберём.</p></div>';
+  mod.style.cssText = 'position:fixed;left:0;top:0;width:min(760px,calc(100vw - 24px));background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);box-shadow:0 10px 30px rgba(0,0,0,.12);z-index:9999;display:none;overflow:hidden;opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease;max-height:calc(100vh - 24px);';
+  mod.innerHTML = '<div id="mt-size-panel" style="padding:16px 18px 14px;overflow:auto;max-height:calc(100vh - 24px);font:13px/1.45 Arial;position:relative">' +
+    '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 10px">' +
+      '<div style="font:600 14px/1.2 Unbounded,Arial,sans-serif">Размерная сетка</div>' +
+      '<button id="mt-size-close" type="button" aria-label="Закрыть" style="border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#111;padding:0;margin:-2px 0 0">×</button>' +
+    '</div>' +
+    '<div id="mt-size-body" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">' +
+      (IMG[cat] ? '<img src="' + IMG[cat] + '" alt="Схема замеров" style="display:block;width:220px;max-width:100%;height:auto;flex:0 0 220px">' : '') +
+      '<div style="flex:1 1 280px;min-width:240px">' +
+        '<table style="border-collapse:collapse;width:100%"><tr><th style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.15)">Размер</th>' +
+        cols.map(function (x) { return '<th style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.15)">' + x + '</th>'; }).join('') + '</tr>' + rows + '</table>' +
+        '<p style="margin:10px 0 0;color:#333">* ориентир, уточняем по образцу. A — длина, B — грудь' +
+        (cat === 'hoodie' ? ', C — рукав' : '') + '. Сомневаетесь — напишите, подберём.</p>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
   document.body.appendChild(mod);
 
+  function placeModal() {
+    var r = tile.getBoundingClientRect();
+    var w = Math.min(760, window.innerWidth - 24);
+    var left = Math.min(Math.max(12, r.left), Math.max(12, window.innerWidth - w - 12));
+    var top = r.bottom + 8;
+    var h = mod.offsetHeight || 320;
+    if (top + h > window.innerHeight - 12 && r.top - 8 - h > 12) top = Math.max(12, r.top - 8 - h);
+    mod.style.width = w + 'px';
+    mod.style.left = left + 'px';
+    mod.style.top = top + 'px';
+  }
+  function openModal() {
+    placeModal();
+    mod.style.display = 'block';
+    mod.style.opacity = '0';
+    mod.style.transform = 'translateY(-8px)';
+    requestAnimationFrame(function () {
+      placeModal();
+      mod.style.opacity = '1';
+      mod.style.transform = 'translateY(0)';
+    });
+  }
+  function closeModal() {
+    mod.style.opacity = '0';
+    mod.style.transform = 'translateY(-8px)';
+    setTimeout(function () { if (mod.style.opacity === '0') mod.style.display = 'none'; }, 180);
+  }
+
   tile.addEventListener('click', function (e) {
-    e.preventDefault(); e.stopPropagation(); mod.style.display = 'flex';
+    e.preventDefault(); e.stopPropagation();
+    if (mod.style.display === 'block' && mod.style.opacity === '1') closeModal(); else openModal();
   });
   mod.addEventListener('click', function (e) {
-    if (e.target === mod || e.target.id === 'mt-size-close') mod.style.display = 'none';
+    if (e.target.id === 'mt-size-close') closeModal();
+  });
+  document.addEventListener('click', function (e) {
+    if (mod.style.display !== 'block') return;
+    if (mod.contains(e.target) || tile.contains(e.target)) return;
+    closeModal();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') mod.style.display = 'none';
+    if (e.key === 'Escape') closeModal();
   });
+  window.addEventListener('resize', function () { if (mod.style.display === 'block') placeModal(); });
+  window.addEventListener('scroll', function () { if (mod.style.display === 'block') placeModal(); }, true);
 }, 1200);
