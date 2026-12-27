@@ -77,7 +77,7 @@ setTimeout(function () {
       ? size + ' — длина по спине ' + v[0] + ' / ширина по груди ' + v[1]
       : size + ' — длина ' + v[0] + ' / грудь ' + v[1];
     if (cat === 'hoodie') base += ' / рукав ' + v[2];
-    return base + ' см' + (EST[size] ? ' (ориентир)' : '');
+    return base + ' см' + ((cat !== 'joggers' && EST[size]) ? ' (ориентир)' : '');
   }
 
   [].slice.call(document.querySelectorAll('.t-product__option-title')).forEach(function (el) {
@@ -177,7 +177,7 @@ setTimeout(function () {
   var rows = Object.keys(D[cat]).filter(function (s) {
     return hasData(s) && (!hasPageSizes || pageSizes[s]);
   }).map(function (s) {
-    var v = D[cat][s], mark = EST[s] ? '*' : '';
+    var v = D[cat][s], mark = (cat !== 'joggers' && EST[s]) ? '*' : '';
     var lbl = (cat === 'joggers' && pageLabel[s]) ? pageLabel[s] : s;
     return '<tr><td style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.08)">' + lbl + '</td>' + v.map(function (x) {
       return '<td style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.08)">' + x + mark + '</td>';
