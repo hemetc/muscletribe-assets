@@ -1,4 +1,4 @@
-// MUSCLE TRIBE — подсказки размеров + размерная сетка со схемой замеров (v2, 26.12.2026)
+// MUSCLE TRIBE — подсказки размеров + размерная сетка со схемой замеров (v2, 26.12.2026; джоггеры 27.12.2026)
 // Картинки схем: hemetc/muscletribe-assets/size-schemes/ (через jsDelivr @main).
 // Таблица A/B — только для категорий с подтверждёнными значениями.
 setTimeout(function () {
@@ -26,12 +26,18 @@ setTimeout(function () {
     womens_tshirt: {
       XXS: [51, 41], XS: [53, 43], S: [55, 45],
       M: [55, 47], L: [58, 49], XL: [60, 51]
+    },
+    joggers: {
+      // Штаны-Джоггеры Tribal (карточка 657867329573, 27.12.2026): A — длина по спине, B — ширина по груди
+      S: [61, 53], M: [63, 55], L: [65, 57],
+      XL: [65, 59], XXL: [67, 62], XXXL: [67, 65]
     }
   };
   var MAP = {
     '116215902803': 'hoodie',
     '613092022273': 'hoodie',
     '982801956003': 'womens_tshirt',
+    '657867329573': 'joggers',
     '452086662663': 'tshirt',
     '517767141653': 'tshirt',
     '262652844513': 'tshirt',
@@ -67,14 +73,16 @@ setTimeout(function () {
   }
   function text(size) {
     var v = D[cat][size];
-    var base = size + ' — длина ' + v[0] + ' / грудь ' + v[1];
+    var base = cat === 'joggers'
+      ? size + ' — длина по спине ' + v[0] + ' / ширина по груди ' + v[1]
+      : size + ' — длина ' + v[0] + ' / грудь ' + v[1];
     if (cat === 'hoodie') base += ' / рукав ' + v[2];
     return base + ' см' + (EST[size] ? ' (ориентир)' : '');
   }
 
   [].slice.call(document.querySelectorAll('.t-product__option-title')).forEach(function (el) {
-    var s = (el.textContent || '').trim();
-    if (hasData(s)) el.title = text(s);
+    var k = normSize((el.textContent || '').trim());
+    if (hasData(k)) el.title = text(k);
   });
 
   var css = document.createElement('style');
@@ -126,9 +134,16 @@ setTimeout(function () {
     if (gap > 0.5) tile.style.setProperty('margin-right', Math.round(gap) + 'px', 'important');
   }
 
-  var cols = (cat === 'tshirt' || cat === 'womens_tshirt')
-    ? ['A: длина', 'B: грудь']
-    : ['A: длина', 'B: грудь', 'C: рукав'];
+  var cols = cat === 'hoodie'
+    ? ['A: длина', 'B: грудь', 'C: рукав']
+    : cat === 'joggers'
+      ? ['A: длина по спине', 'B: ширина по груди']
+      : ['A: длина', 'B: грудь'];
+  var note = cat === 'hoodie'
+    ? 'A — длина, B — грудь, C — рукав'
+    : cat === 'joggers'
+      ? 'A — длина по спине, B — ширина по груди'
+      : 'A — длина, B — грудь';
   function normSize(x) {
     var s = String(x || '').trim().toUpperCase().split(/[-\s]/)[0];
     if (s === '2XL') return 'XXL';
@@ -136,14 +151,26 @@ setTimeout(function () {
     if (s === '4XL') return 'XXXXL';
     return s;
   }
-  var pageSizes = {};
+  var pageSizes = {}, pageLabel = {};
+  function addPageSize(raw) {
+    var rawS = String(raw || '').trim();
+    var k = normSize(rawS);
+    if (D[cat][k]) {
+      pageSizes[k] = 1;
+      if (!pageLabel[k] && rawS) pageLabel[k] = rawS;
+    }
+  }
   [].slice.call(document.querySelectorAll('select option')).forEach(function (o) {
-    var k = normSize(o.value || o.textContent);
-    if (D[cat][k]) pageSizes[k] = 1;
+    var t = String(o.textContent || '').trim();
+    addPageSize(t || o.value);
+    if (o.value && normSize(o.value) !== normSize(t)) addPageSize(o.value);
   });
   [].slice.call(document.querySelectorAll('.t-product__option-title')).forEach(function (e) {
-    var k = normSize(e.textContent);
-    if (D[cat][k]) pageSizes[k] = 1;
+    addPageSize(e.textContent);
+  });
+  [].slice.call(document.querySelectorAll('.t-product__option-item')).forEach(function (e) {
+    if (e.id === 'mt-size-link') return;
+    addPageSize(e.textContent);
   });
   var hasPageSizes = Object.keys(pageSizes).length > 0;
 
@@ -151,7 +178,8 @@ setTimeout(function () {
     return hasData(s) && (!hasPageSizes || pageSizes[s]);
   }).map(function (s) {
     var v = D[cat][s], mark = EST[s] ? '*' : '';
-    return '<tr><td style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.08)">' + s + '</td>' + v.map(function (x) {
+    var lbl = (cat === 'joggers' && pageLabel[s]) ? pageLabel[s] : s;
+    return '<tr><td style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.08)">' + lbl + '</td>' + v.map(function (x) {
       return '<td style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.08)">' + x + mark + '</td>';
     }).join('') + '</tr>';
   }).join('');
@@ -169,8 +197,7 @@ setTimeout(function () {
       '<div style="flex:1 1 280px;min-width:240px">' +
         '<table style="border-collapse:collapse;width:100%"><tr><th style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.15)">Размер</th>' +
         cols.map(function (x) { return '<th style="text-align:center;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.15)">' + x + '</th>'; }).join('') + '</tr>' + rows + '</table>' +
-        '<p style="margin:10px 0 0;color:#333">* ориентир, уточняем по образцу. A — длина, B — грудь' +
-        (cat === 'hoodie' ? ', C — рукав' : '') + '. Сомневаетесь — напишите, подберём.</p>' +
+        '<p style="margin:10px 0 0;color:#333">* ориентир, уточняем по образцу. ' + note + '. Сомневаетесь — напишите, подберём.</p>' +
       '</div>' +
     '</div>' +
   '</div>';
