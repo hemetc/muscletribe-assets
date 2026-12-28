@@ -1,0 +1,50 @@
+<!--
+  ЧЕРНОВИК. НЕ ПУБЛИКОВАТЬ без явной команды «публикуй».
+  Четыре плитки «Смотрите также» с актуальными ценами.
+  Правила: docs/cross-sell-algorithms.md (раздел 3) — без зачёркнутых старых цен,
+  без «мужской/женский», одна актуальная цена, 1 строка = 1 признак.
+  Цены: шапка 2000, лонгслив 3000/3500, штаны 3600, шоппер 500.
+-->
+<div class="mt-see-also" id="mt-see-also">
+  <h2 class="mt-sa-title">Смотрите также</h2>
+  <div class="mt-sa-grid">
+    <a class="mt-sa-card" href="#" data-sku="MT-BN-CLSC-LOGO">
+      <span class="mt-sa-thumb"></span>
+      <span class="mt-sa-name">Шапка MUSCLE TRIBE</span>
+      <span class="mt-sa-trait">чёрная вязаная, лого</span>
+      <span class="mt-sa-price">2 000 ₽</span>
+    </a>
+    <a class="mt-sa-card" href="#" data-sku="MT-LS-OVRS-FULLPWR-BLK">
+      <span class="mt-sa-thumb"></span>
+      <span class="mt-sa-name">Лонгслив MUSCLE TRIBE</span>
+      <span class="mt-sa-trait">оверсайз, ч/б принт на спине</span>
+      <span class="mt-sa-price">3 000 ₽</span>
+    </a>
+    <a class="mt-sa-card" href="#" data-sku="MT-PT-SPORT-LOGO">
+      <span class="mt-sa-thumb"></span>
+      <span class="mt-sa-name">Штаны MUSCLE TRIBE</span>
+      <span class="mt-sa-trait">оранжевый принт</span>
+      <span class="mt-sa-price">3 600 ₽</span>
+    </a>
+    <a class="mt-sa-card" href="#" data-sku="MT-BAG-LOGO">
+      <span class="mt-sa-thumb"></span>
+      <span class="mt-sa-name">Шоппер MUSCLE TRIBE</span>
+      <span class="mt-sa-trait">хлопок, лого</span>
+      <span class="mt-sa-price">500 ₽</span>
+    </a>
+  </div>
+  <p class="mt-sa-note">Лонгслив новой модели — 3 500 ₽ (при сборке кастом-заказа).</p>
+</div>
+
+<style>
+  .mt-see-also { max-width: 720px; margin: 32px auto; padding: 0 20px; font-family: -apple-system, BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:#111; }
+  .mt-sa-title { font-size: 22px; margin: 0 0 16px; }
+  .mt-sa-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .mt-sa-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid #eee; border-radius: 8px; padding: 12px; }
+  .mt-sa-thumb { display: block; width: 100%; aspect-ratio: 4/5; background: #f2f2f2; border-radius: 6px; margin-bottom: 10px; }
+  .mt-sa-name { font-weight: 600; font-size: 15px; }
+  .mt-sa-trait { color: #666; font-size: 13px; margin-top: 3px; }
+  .mt-sa-price { font-size: 15px; font-weight: 600; margin-top: 6px; }
+  .mt-sa-note { color: #666; font-size: 12px; margin-top: 14px; }
+  @media (max-width: 520px) { .mt-sa-grid { grid-template-columns: 1fr; } }
+</style>
