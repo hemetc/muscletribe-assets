@@ -9,7 +9,8 @@ setTimeout(function () {
   var IMG = {
     tshirt: IMG_BASE + 'scheme-oversize-tee.webp',
     womens_tshirt: IMG_BASE + 'scheme-fitted-tee-v2.webp',
-    hoodie: IMG_BASE + 'scheme-hoodie-v2.webp'
+    hoodie: IMG_BASE + 'scheme-hoodie-v2.webp',
+    joggers: IMG_BASE + 'scheme-affine-3.webp'
   };
 
   var D = {
