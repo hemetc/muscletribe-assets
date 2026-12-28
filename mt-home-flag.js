@@ -1,0 +1,1 @@
+(function(){var h=location.pathname==='/'||location.pathname==='/index.html';if(h){document.documentElement.classList.add('mt-home');var a=function(){document.body.classList.add('mt-home');};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',a);else a();}})();
